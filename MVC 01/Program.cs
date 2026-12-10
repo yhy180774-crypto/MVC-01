@@ -1,36 +1,35 @@
-namespace MVC_01
-{
-    public class Program
+
+using MVC_01.Models;
+    using Microsoft.AspNetCore.Mvc;
+    using MVC_01.Models;
+    using System.Diagnostics;
+
+    namespace MVC_01.Controllers
     {
-        public static void Main(string[] args)
+        public class HomeController : Controller
         {
-            var builder = WebApplication.CreateBuilder(args);
+            private readonly ILogger<HomeController> _logger;
 
-            // Add services to the container.
-            builder.Services.AddControllersWithViews();
+        public HomeController(ILogger<HomeController> logger)
+        {
+        }
 
-            var app = builder.Build();
-
-            // Configure the HTTP request pipeline.
-            if (!app.Environment.IsDevelopment())
+        public IActionResult Index()
             {
-                app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-                app.UseHsts();
+                return View();
             }
 
-            app.UseHttpsRedirection();
-            app.UseRouting();
 
-            app.UseAuthorization();
 
-            app.MapStaticAssets();
-            app.MapControllerRoute(
-                name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
-                .WithStaticAssets();
+            public IActionResult Privacy()
+            {
+                return View();
+            }
 
-            app.Run();
+            [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+            public IActionResult Error()
+            {
+                return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            }
         }
     }
-}

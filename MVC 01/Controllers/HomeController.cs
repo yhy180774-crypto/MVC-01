@@ -1,5 +1,5 @@
-using Microsoft.AspNetCore.Mvc;
 using MVC_01.Models;
+using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
 namespace MVC_01.Controllers
@@ -12,6 +12,7 @@ namespace MVC_01.Controllers
         {
             _logger = logger;
         }
+
 
         public IActionResult Index()
         {
